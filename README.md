@@ -1,21 +1,77 @@
-# StudyBuddy
+# 🤖 StudyBuddy – Your AI-Powered Learning Companion
 
-StudyBuddy will become a learning assistant that helps me study Python and Machine Learning fundamentals through clear explanations, examples, short quizzes, revision notes, and guided practice. Over these 14 days, I will gradually build the project by exploring how AI agents work, collecting reliable learning resources, and experimenting with ways an AI system can help learners understand concepts instead of simply giving answers. The long-term goal is to make studying more structured, interactive, and practical.
+\<p align="center">   \<b>A smart learning assistant designed to make studying interactive, personalized, and efficient.\</b> \</p>
 
-## Topic
-**Python and Machine Learning fundamentals**
+\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.11+-blue?logo=python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)">   \<img src="[https://img.shields.io/badge/AI-Agents-purple](https://img.shields.io/badge/AI-Agents-purple)">   \<img src="[https://img.shields.io/badge/Generative-AI-green](https://img.shields.io/badge/Generative-AI-green)">   \<img src="[https://img.shields.io/badge/Status-In%20Progress-orange](https://img.shields.io/badge/Status-In%20Progress-orange)"> \</p>
 
-## Planned repository structure
+## 📌 About the Project
+
+StudyBuddy is an AI-powered learning assistant that aims to help students understand complex topics through interactive explanations, personalized study materials, quizzes, and intelligent question-answering.
+
+This project is being developed as part of the **14 Days of AI Agents Challenge by Indian Data Club × Codebasics**.
+
+The goal is to explore AI agents and gradually transform theoretical concepts into a practical AI application.
+
+## 🎯 Project Objectives
+
+- Make learning more interactive and engaging.
+- Explore Generative AI and AI Agent concepts.
+- Experiment with document-based question answering.
+- Develop practical skills in Python and Machine Learning.
+- Build an intelligent study assistant.
+
+## ✨ Planned Features
+
+| Feature             | Description                                |
+| ------------------- | ------------------------------------------ |
+| AI Study Assistant  | Answers student questions                  |
+| Topic Explanation   | Explains complex concepts simply           |
+| Smart Quiz          | Generates practice questions               |
+| Flashcards          | Helps with quick revision                  |
+| Notes Summarization | Summarizes study materials                 |
+| Document Q&A        | Answers questions using uploaded documents |
+
+*These are planned capabilities and will be updated as they are implemented.*
+
+## 🛠️ Technology Stack
+
+- **Programming:** Python
+- **AI & ML:** Machine Learning, Generative AI
+- **Development:** Git and GitHub
+
+Additional technologies will be introduced as the project evolves.
+
+## 📂 Project Structure
 
 ```text
 studybuddy-14days/
+│
 ├── README.md
+│
 ├── daily/
 │   └── day01.md
+│
 └── data/
     └── SOURCES.md
 ```
 
-## Progress
-- [x] Day 1: AI agents, AI vs. ML vs. DL vs. GenAI, and hallucinations
-- [ ] Day 2–14: To be updated as the project develops
+## 📅 14-Day Learning Journey
+
+| Day       | Learning Milestone          | Status    |
+| --------- | --------------------------- | --------- |
+| Day 01    | Introduction to AI Agents   | Completed |
+| Day 02–14 | Learning and implementation | Upcoming  |
+
+## 🌱 Project Vision
+
+My vision is to turn StudyBuddy into a practical AI-powered learning companion that helps students learn smarter, understand concepts better, and become independent learners.
+
+This repository represents my journey of learning, experimenting, building, and improving one day at a time.
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
+
+**Developed by:** Abhipsa Dash
+
+**Challenge:** 14 Days of AI Agents – Indian Data Club × Codebasics
