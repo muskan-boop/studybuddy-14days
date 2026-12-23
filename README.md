@@ -1,8 +1,13 @@
 # 🤖 StudyBuddy – Your AI-Powered Learning Companion
 
-\<p align="center">   \<b>A smart learning assistant designed to make studying interactive, personalized, and efficient.\</b> \</p>
+**A smart learning assistant designed to make studying interactive, personalized, and efficient.**
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.11+-blue?logo=python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)">   \<img src="[https://img.shields.io/badge/AI-Agents-purple](https://img.shields.io/badge/AI-Agents-purple)">   \<img src="[https://img.shields.io/badge/Generative-AI-green](https://img.shields.io/badge/Generative-AI-green)">   \<img src="[https://img.shields.io/badge/Status-In%20Progress-orange](https://img.shields.io/badge/Status-In%20Progress-orange)"> \</p>
+
+
+\
+
+
+---
 
 ## 📌 About the Project
 
@@ -22,22 +27,25 @@ The goal is to explore AI agents and gradually transform theoretical concepts in
 
 ## ✨ Planned Features
 
-| Feature             | Description                                |
-| ------------------- | ------------------------------------------ |
-| AI Study Assistant  | Answers student questions                  |
-| Topic Explanation   | Explains complex concepts simply           |
-| Smart Quiz          | Generates practice questions               |
-| Flashcards          | Helps with quick revision                  |
-| Notes Summarization | Summarizes study materials                 |
-| Document Q&A        | Answers questions using uploaded documents |
+| Feature                | Description                                |
+| ---------------------- | ------------------------------------------ |
+| 🤖 AI Study Assistant  | Answers student questions                  |
+| 📖 Topic Explanation   | Explains complex concepts simply           |
+| 📝 Smart Quiz          | Generates practice questions               |
+| 🗂️ Flashcards         | Helps with quick revision                  |
+| 📚 Notes Summarization | Summarizes study materials                 |
+| 🔍 Document Q&A        | Answers questions using uploaded documents |
 
 *These are planned capabilities and will be updated as they are implemented.*
 
 ## 🛠️ Technology Stack
 
-- **Programming:** Python
-- **AI & ML:** Machine Learning, Generative AI
-- **Development:** Git and GitHub
+| Technology       | Purpose                           |
+| ---------------- | --------------------------------- |
+| Python           | Core programming language         |
+| Generative AI    | Intelligent content generation    |
+| Machine Learning | Understanding AI fundamentals     |
+| Git & GitHub     | Version control and collaboration |
 
 Additional technologies will be introduced as the project evolves.
 
@@ -57,10 +65,10 @@ studybuddy-14days/
 
 ## 📅 14-Day Learning Journey
 
-| Day       | Learning Milestone          | Status    |
-| --------- | --------------------------- | --------- |
-| Day 01    | Introduction to AI Agents   | Completed |
-| Day 02–14 | Learning and implementation | Upcoming  |
+| Day       | Learning Milestone          | Status      |
+| --------- | --------------------------- | ----------- |
+| Day 01    | Introduction to AI Agents   | ✅ Completed |
+| Day 02–14 | Learning and Implementation | 🔄 Upcoming |
 
 ## 🌱 Project Vision
 
