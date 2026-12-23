@@ -83,3 +83,7 @@ This repository represents my journey of learning, experimenting, building, and 
 **Developed by:** Abhipsa Dash
 
 **Challenge:** 14 Days of AI Agents – Indian Data Club × Codebasics
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![AI Agents](https://img.shields.io/badge/AI-Agents-8A2BE2?style=for-the-badge)
+![Generative AI](https://img.shields.io/badge/Generative-AI-00A67E?style=for-the-badge)
+![Project Status](https://img.shields.io/badge/Status-In_Progress-orange?style=for-the-badge)
