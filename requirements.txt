@@ -1,3 +1,9 @@
 langchain-groq==1.2.1
 langchain-ollama==1.2.0
 python-dotenv==1.2.4
+
+langchain
+langchain-core
+langchain-google-genai
+pydantic
+streamlit
