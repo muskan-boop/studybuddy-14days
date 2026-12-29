@@ -1,4 +1,6 @@
 import streamlit as st
+from Studybuddy.loaders import load_all
+from Studybuddy.chains import summarise_documents_map_reduce
 
 # Configure the application
 st.set_page_config(
@@ -416,3 +418,41 @@ if "quiz_data" in st.session_state:
                 f"✅ Correct Answer: "
                 f"{question.options[question.correct_index]}"
             )
+
+# ==========================================
+# SUMMARISE MY NOTES
+# ==========================================
+
+st.divider()
+
+st.header("📚 Summarise My Notes")
+
+st.write(
+    "Load your study documents and let StudyBuddy "
+    "create a simple revision summary!"
+)
+
+if st.button("✨ Summarise My Notes"):
+
+    with st.spinner("Loading your study documents..."):
+
+        documents = load_all("data")
+
+    if documents:
+
+        st.success(f"Loaded {len(documents)} document pages!")
+
+        # Use a small sample for the first test
+        sample_documents = documents[:3]
+
+        with st.spinner("StudyBuddy is preparing your summary..."):
+
+            summary = summarise_documents_map_reduce(
+                sample_documents
+            )
+
+        st.subheader("📝 Your Study Notes Summary")
+        st.write(summary)
+
+    else:
+        st.warning("No PDF or text documents found in the data folder.")

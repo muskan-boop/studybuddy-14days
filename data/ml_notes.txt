@@ -1,0 +1,33 @@
+PYTHON AND MACHINE LEARNING FUNDAMENTALS
+
+1. Python
+Python is a high-level programming language widely used in data science, automation and machine learning.
+
+2. Machine Learning
+Machine Learning is a branch of Artificial Intelligence that enables computers to learn patterns from data and make predictions.
+
+3. Types of Machine Learning
+
+Supervised Learning:
+Models learn from labelled datasets.
+Examples: Linear Regression and Decision Trees.
+
+Unsupervised Learning:
+Models identify patterns in unlabelled datasets.
+Examples: K-Means Clustering and PCA.
+
+4. Machine Learning Workflow
+- Collect data
+- Clean and preprocess data
+- Split data into training and testing sets
+- Train the model
+- Evaluate model performance
+- Make predictions
+
+5. Python Libraries
+- NumPy: Numerical computations
+- Pandas: Data manipulation
+- Matplotlib: Data visualization
+- Scikit-learn: Machine Learning algorithms
+
+Source: https://scikit-learn.org/stable/getting_started.html

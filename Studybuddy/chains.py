@@ -141,3 +141,68 @@ quiz_chain = quiz_prompt | quiz_llm
 # Function to generate quiz questions
 def make_quiz(topic: str):
     return quiz_chain.invoke({"topic": topic})
+
+# ==========================================
+# DOCUMENT SUMMARISATION CHAIN
+# ==========================================
+
+# Prompt template for summarising documents
+summarise_prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        """You are an expert study assistant.
+
+        Your task is to summarise the provided document.
+
+        Follow these instructions:
+        1. Identify the most important concepts.
+        2. Use simple and clear language.
+        3. Preserve important technical information.
+        4. Organise the summary using headings and bullet points.
+        5. Do not invent information that is not present
+           in the document.
+        6. Make the summary useful for student revision.
+        """
+    ),
+    (
+        "human",
+        "Summarise the following document:\n\n{context}"
+    )
+])
+
+# Create the summarisation chain
+summarise_chain = summarise_prompt | llm | parser
+
+# ==========================================
+# MAP-REDUCE DOCUMENT SUMMARISATION
+# ==========================================
+
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
+def summarise_documents_map_reduce(documents):
+    # Step 1: Split documents into smaller chunks
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=4000,
+        chunk_overlap=200
+    )
+
+    chunks = splitter.split_documents(documents)
+
+    # Step 2: Summarise each chunk (Map)
+    map_summaries = []
+
+    for chunk in chunks:
+        summary = summarise_chain.invoke({
+            "context": chunk.page_content
+        })
+        map_summaries.append(summary)
+
+    # Step 3: Combine summaries (Reduce)
+    combined_summaries = "\n\n".join(map_summaries)
+
+    final_summary = summarise_chain.invoke({
+        "context": combined_summaries
+    })
+
+    return final_summary
