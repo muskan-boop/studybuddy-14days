@@ -1,6 +1,8 @@
 import streamlit as st
 from Studybuddy.loaders import load_all
 from Studybuddy.chains import summarise_documents_map_reduce
+from Studybuddy.kb import build_index
+from Studybuddy.rag import rag_chain
 
 # Configure the application
 st.set_page_config(
@@ -456,3 +458,67 @@ if st.button("✨ Summarise My Notes"):
 
     else:
         st.warning("No PDF or text documents found in the data folder.")
+
+# ==========================================
+# DAY 11: ASK MY NOTES (RAG)
+# ==========================================
+
+st.divider()
+
+st.header("📚 Ask My Notes")
+
+st.write(
+    "Ask questions from your uploaded study materials. "
+    "StudyBuddy will find answers from your notes."
+)
+
+
+@st.cache_resource
+def get_rag():
+
+    documents = load_all("data")
+
+    vector_store = build_index(documents)
+
+    return rag_chain(vector_store)
+
+
+question = st.text_input(
+    "Enter your question:",
+    placeholder="What is machine learning?"
+)
+
+
+if st.button("🔍 Ask My Notes"):
+
+    if question:
+
+        with st.spinner("Searching your notes..."):
+
+            chain = get_rag()
+
+            result = chain(question)
+
+        st.subheader("🤖 StudyBuddy's Answer")
+
+        st.write(result["answer"])
+
+        with st.expander("📖 View Sources"):
+
+            for index, doc in enumerate(result["source_docs"]):
+
+                st.write(f"**Source {index + 1}**")
+
+                st.write(
+                    f"File: {doc.metadata.get('source', 'Unknown')}"
+                )
+
+                st.write(
+                    f"Page: {doc.metadata.get('page', 'Unavailable')}"
+                )
+
+                st.divider()
+
+    else:
+
+        st.warning("Please enter a question!")
