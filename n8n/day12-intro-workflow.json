@@ -1,0 +1,161 @@
+{
+  "name": "StudyBuddy - AI Learning Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bf20ab71-a487-4b99-978a-f9e549e0070d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Machine_learning",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e207969b-94b0-49a3-958e-54549fdd5748",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6c8ac690-e089-4fed-a570-88376a0faf26",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "b7bc602a-dbc0-4fd8-8d27-a0ba194d3fea",
+              "name": "extract",
+              "value": "={{ $json.extract }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "9958b7a2-9488-41c6-bdcc-19794b2a03aa",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are StudyBuddy, an AI learning assistant.\n\nRead the following Wikipedia information about a topic.\n\nTitle: {{ $json.title }}\n\nContent: {{ $json.extract }}\n\nYour task:\n1. Generate exactly 3 important learning points.\n2. Keep each point short and beginner-friendly.\n3. Use simple English.\n4. Format the response as bullet points.\n5. Focus on concepts that students should remember.\n\nMake the explanation educational and easy to understand.",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are StudyBuddy, a friendly AI learning assistant. Your job is to explain technical concepts in simple language. Always provide accurate, concise and beginner-friendly answers."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        0
+      ],
+      "id": "018683ae-3282-41b9-95c8-f6ee19de0efb",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        608,
+        208
+      ],
+      "id": "7d812547-0977-4cd6-ba48-4d5d31a9cd8f",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "jtkIPAfzyg2pYADZ",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "aca5d604-4ff3-45f5-a33e-4e189f36eb7b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de9da73dc051392b0b9e71ad60549455994b0d6509ed2fec135f1cb5bc138264"
+  },
+  "nodeGroups": [],
+  "id": "RObrT0wj3NIWEd0V",
+  "tags": []
+}
