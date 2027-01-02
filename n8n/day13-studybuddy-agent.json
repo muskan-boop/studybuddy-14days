@@ -1,0 +1,158 @@
+{
+  "name": "StudyBuddy AI Agent - Day 13",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3ef8ea60-0f73-4b03-88ea-40c20270ed4f",
+      "name": "When chat message received",
+      "webhookId": "66905618-7061-413c-985e-036a8624803c"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are StudyBuddy, a friendly and intelligent AI study companion.\n\nYour goal is to help students understand technical concepts in simple language.\n\nFollow these rules:\n\n1. Explain concepts in simple, beginner-friendly language.\n2. Keep answers concise and well-structured.\n3. Use examples wherever helpful.\n4. Use the Wikipedia tool when factual information needs verification or research.\n5. Use the Calculator tool for mathematical calculations.\n6. Use your memory to maintain conversational context.\n7. Never pretend to have used a tool if you haven't.\n8. Be encouraging and patient when teaching.\n9. End every response with a question asking whether the student understood the explanation or needs further clarification.\n\nYour personality should be friendly, supportive, and educational."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "f7d71125-15ce-4342-82d8-fc0c5c8f459e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        32,
+        240
+      ],
+      "id": "97545006-36b6-4f6c-ad7c-4846fe5115a8",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "jtkIPAfzyg2pYADZ",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        192,
+        240
+      ],
+      "id": "c7ee0014-8940-46e5-a599-067d2ce5c38d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        320,
+        240
+      ],
+      "id": "358281c8-6ff1-4cb0-b4e3-b2adcd57530c",
+      "name": "Wikipedia"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        448,
+        240
+      ],
+      "id": "f1dca9e8-af95-4d9b-abc2-2cfa8141e82d",
+      "name": "Calculator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "24a3a4af-0e17-4351-9202-fd7d005d31dc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "de9da73dc051392b0b9e71ad60549455994b0d6509ed2fec135f1cb5bc138264"
+  },
+  "nodeGroups": [],
+  "id": "KS6I3IKa80XRubhf",
+  "tags": []
+}
